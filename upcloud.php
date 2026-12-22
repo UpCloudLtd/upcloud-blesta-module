@@ -780,7 +780,7 @@ class Upcloud extends Module
     public function validateSshKeys($ssh_keys)
     {
         foreach (preg_split('/[,\r\n]+/', $ssh_keys, -1, PREG_SPLIT_NO_EMPTY) as $ssh_key) {
-            if (!preg_match('/^(ssh-(rsa|dss|ed25519)|ecdsa-sha2-nistp(256|384|521)|sk-(ssh-ed25519|ecdsa-sha2-nistp256)@openssh\.com) AAAA[0-9A-Za-z+\/]+={0,3}( .*)?$/', $ssh_key)) {
+            if (!preg_match('/^(ssh-(rsa|dss|ed25519|mldsa-(44|65|87)|mldsa44-ed25519)|ecdsa-sha2-nistp(256|384|521)|sk-(ssh-ed25519|ecdsa-sha2-nistp256)@openssh\.com) AAAA[0-9A-Za-z+\/]+={0,3}( .*)?$/', $ssh_key)) {
                 return false;
             }
         }
