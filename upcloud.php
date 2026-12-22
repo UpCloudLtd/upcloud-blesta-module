@@ -1342,8 +1342,15 @@ class Upcloud extends Module
                     $action = $api->restartServer($vmId)['response'];
                     break;
                 case 'change_ptr':
-                    if ($post['ip'] && $post['ptr']) {
-                        $action = $api->modifyIpAddress($vmId, $post['ip'], $post['ptr'])['response'];
+                    if (!empty($post['ip']) && !empty($post['ptr'])) {
+                        // Never trust the submitted IP, all customers' IPs may be accessible with the same API token
+                        $action = ['error' => ['error_message' => Language::_('Upcloudvps.!error.ip.valid', true)]];
+                        foreach ($server_details['ip_addresses']['ip_address'] ?? [] as $ip) {
+                            if ($ip['access'] == 'public' && $ip['address'] === $post['ip']) {
+                                $action = $api->modifyIpAddress($vmId, $ip['address'], $post['ptr'])['response'];
+                                break;
+                            }
+                        }
                     }
                     break;
                 case 'start':

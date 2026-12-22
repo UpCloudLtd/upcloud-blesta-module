@@ -59,6 +59,7 @@ $lang['Upcloudvps.!error.upcloudvps_template.valid'] = 'Please select a valid te
 $lang['Upcloudvps.!error.upcloudvps_ssh_keys.valid'] = 'Please enter valid SSH public keys.';
 $lang['Upcloudvps.!error.upcloudvps_ssh_keys.required'] = 'SSH public keys are required in this configuration.';
 $lang['Upcloudvps.!error.upcloudvps_vmid.valid'] = 'Please provide a valid vm id.';
+$lang['Upcloudvps.!error.ip.valid'] = 'Please select a valid IP address.';
 $lang['Upcloudvps.!error.api.internal'] = 'An internal error occurred, or the server did not respond to the request.';
 $lang['Upcloudvps.!error.api.server_locked'] = 'Unable to complete action.  Server is currently locked.';
 

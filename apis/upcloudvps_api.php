@@ -509,12 +509,15 @@ class UpcloudVpsApi
      * @param string $instanceId The UUID of the server
      * @param string $IP The IP address to modify
      * @param string $ptr_record The new PTR record value
-     * @return array The API response
+     * @return array The API response, or an error in the same format if the IP does not belong to the server
      */
     public function modifyIpAddress($instanceId, $IP, $ptr_record)
     {
-        if (!($this->getIpAddress($IP)['response']['ip_address']['server'] == $instanceId)) {
-            $this->logger->error('IP does not belong to your server');
+        $serverId = $this->getIpAddress($IP)['response']['ip_address']['server'] ?? null;
+        if (empty($serverId) || $serverId !== $instanceId) {
+            $message = 'IP does not belong to your server';
+            $this->logger->error($message);
+            return ['response_code' => 403, 'response' => ['error' => ['error_message' => $message]]];
         }
         return $this->put('ip_address/' . rawurlencode($IP), ['ip_address' => ['ptr_record' => $ptr_record]]);
     }
